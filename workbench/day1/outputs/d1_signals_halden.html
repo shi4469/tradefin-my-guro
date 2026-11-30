@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halden — 대금 지급 위험 신호 점검 (가상 · 교육용)</title>
+<style>
+  :root{
+    --bg:#f7f7f5; --card:#fff; --ink:#1d1d1f; --muted:#6b6b70; --line:#e3e3e0;
+    --hi:#b42318; --hi-bg:#fdecea; --mid:#a15c07; --mid-bg:#fdf3e1; --lo:#2e6b3f; --lo-bg:#e8f3eb;
+    --na:#55575c; --na-bg:#ededee; --accent:#1f4e79;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#141416; --card:#1d1d20; --ink:#ececec; --muted:#a0a0a6; --line:#33333a;
+      --hi:#ff8a80; --hi-bg:#3a1d1b; --mid:#f5b562; --mid-bg:#352816; --lo:#8fd19e; --lo-bg:#1a2e20;
+      --na:#b5b5ba; --na-bg:#2a2a2e; --accent:#8ab4e8; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+    line-height:1.6;font-size:15px}
+  .wrap{max-width:1180px;margin:0 auto;padding:32px 20px 64px}
+  header h1{font-size:26px;margin:0 0 4px}
+  header .sub{color:var(--muted);margin:0 0 20px}
+  .banner{background:var(--na-bg);border-left:4px solid var(--muted);padding:10px 14px;border-radius:6px;
+    font-size:13px;color:var(--muted);margin-bottom:24px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin:0 0 20px}
+  h2{font-size:19px;margin:0 0 14px;color:var(--accent)}
+  h3{font-size:16px;margin:22px 0 10px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--bg);font-weight:600;white-space:nowrap}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  td.loc{white-space:nowrap;color:var(--muted);font-size:13px}
+  blockquote,q.src{font-family:Georgia,"Times New Roman",serif;font-style:italic}
+  q.src{quotes:"\201C" "\201D";color:var(--ink)}
+  .pill{display:inline-block;padding:1px 10px;border-radius:999px;font-weight:700;font-size:13px;white-space:nowrap}
+  .hi{background:var(--hi-bg);color:var(--hi)} .mid{background:var(--mid-bg);color:var(--mid)}
+  .lo{background:var(--lo-bg);color:var(--lo)} .na{background:var(--na-bg);color:var(--na)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:6px}
+  .kpi{border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+  .kpi .v{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+  .kpi .l{font-size:12px;color:var(--muted)}
+  .kpi .d{font-size:12px;color:var(--muted)}
+  .note{font-size:13px;color:var(--muted);margin-top:10px}
+  ol.summary li{margin-bottom:8px}
+  code{font-family:Consolas,monospace;font-size:13px;background:var(--bg);padding:1px 5px;border-radius:4px}
+  .tablewrap{overflow-x:auto}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Halden Industrial Supplies Ltd. — 대금 지급 위험 신호 점검</h1>
+  <p class="sub">수출기업 신용관리 분석가 관점 · 60일 O/A(사후송금) 수출 검토 · FY2026(2025-07-01 ~ 2026-06-30)</p>
+</header>
+
+<div class="banner">
+  가상(FICTIONAL) 기업·교육용 자료입니다. 원문: <code>data/day1/reports/halden_fictional_annual_report.md</code> ·
+  비율 계산 코드: <code>scripts/d1_halden_ratios.py</code> · 정보 기준일: 감사보고서일 2026-09-24 (이후 상황은 확인 필요) ·
+  이 문서는 판단 보조 자료이며 거래 여부는 사람이 결정합니다.
+</div>
+
+<section>
+  <h2>핵심 수치</h2>
+  <div class="grid">
+    <div class="kpi"><div class="l">최저 여유자금 (기본 시나리오)</div><div class="v">£0.9m</div><div class="d">2026년 11월 · £4.0m 증자 반영 후</div></div>
+    <div class="kpi"><div class="l">순차입금/EBITDA</div><div class="v">6.6배</div><div class="d">약정 3.0배 · 전년 1.1배</div></div>
+    <div class="kpi"><div class="l">EBITDA vs 최저 약정</div><div class="v">£1.1m / £2.5m</div><div class="d">부족분 £1.4m · 2026-12-31 테스트</div></div>
+    <div class="kpi"><div class="l">공급자금융 한도</div><div class="v">£10m → £3m</div><div class="d">확정 잔액 £7.6m · 2026-08-01부</div></div>
+    <div class="kpi"><div class="l">당좌비율</div><div class="v">0.73배</div><div class="d">전년 1.16배</div></div>
+    <div class="kpi"><div class="l">매입채무회전일</div><div class="v">88일</div><div class="d">전년 62일</div></div>
+  </div>
+</section>
+
+<section>
+  <h2>1. 체크리스트 8개 유형 점검 결과</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>#</th><th>유형</th><th>해당 여부</th><th>심각도</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>계속기업 불확실성</td><td>있음</td><td><span class="pill hi">상</span></td></tr>
+      <tr><td>2</td><td>유동성 부족</td><td>있음</td><td><span class="pill hi">상</span></td></tr>
+      <tr><td>3</td><td>차입 약정 위반</td><td>있음</td><td><span class="pill hi">상</span></td></tr>
+      <tr><td>4</td><td>차입 만기</td><td>있음</td><td><span class="pill hi">상</span></td></tr>
+      <tr><td>5</td><td>매출 감소·영업손실</td><td>있음</td><td><span class="pill mid">중</span></td></tr>
+      <tr><td>6</td><td>자본잠식</td><td><strong>명시되지 않음</strong></td><td><span class="pill na">—</span></td></tr>
+      <tr><td>7</td><td>결제조건 변경</td><td>있음</td><td><span class="pill hi">상</span></td></tr>
+      <tr><td>8</td><td>구조조정</td><td><strong>명시되지 않음</strong></td><td><span class="pill na">—</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>2. 위험 신호 표</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>유형</th><th>신호</th><th>원문 인용</th><th>위치</th><th>심각도</th></tr></thead>
+    <tbody>
+      <tr><td>1. 계속기업 불확실성</td><td>감사인이 계속기업 관련 중요한 불확실성을 강조</td>
+        <td><q class="src">these events or conditions, along with the other matters set out in note 2, indicate that a material uncertainty exists that may cast significant doubt on the Company's ability to continue as a going concern.</q></td>
+        <td class="loc">[H5] p.14</td><td><span class="pill hi">상</span></td></tr>
+      <tr><td>1. 계속기업 불확실성</td><td>이사회 전망도 은행 한도 갱신·EBITDA 약정 충족·공급사 결제조건 유지를 <strong>모두 전제</strong></td>
+        <td><q class="src">The forecasts assume that the revolving credit facility, which expires on 31 March 2027, is renewed on similar terms, that the Company meets the minimum EBITDA covenant at 31 December 2026 and that current supplier payment terms are maintained.</q></td>
+        <td class="loc">[H8] Note 2, p.21</td><td><span class="pill hi">상</span></td></tr>
+      <tr><td>2. 유동성 부족</td><td>기본 시나리오(£4.0m 증자 반영 후)에서도 최저 여유자금 £0.9m, 시점은 2026년 11월</td>
+        <td><q class="src">In the base case the Company operates within its facilities, with minimum headroom of £0.9 million in November 2026.</q></td>
+        <td class="loc">[H8] Note 2, p.21</td><td><span class="pill hi">상</span></td></tr>
+      <tr><td>2. 유동성 부족</td><td>공급자금융 한도 £10.0m → £3.0m 축소. 확정된 공급자금융 잔액은 £7.6m</td>
+        <td><q class="src">Following its annual review, the bank reduced the programme limit from £10.0 million to £3.0 million with effect from 1 August 2026.</q></td>
+        <td class="loc">[H8] Note 16, p.31</td><td><span class="pill hi">상</span></td></tr>
+      <tr><td>2. 유동성 부족</td><td>현금 £2,860k → £1,140k로 감소</td>
+        <td><q class="src">Cash and cash equivalents | 1,140 | 2,860</q></td>
+        <td class="loc">[H7] p.19</td><td><span class="pill mid">중</span></td></tr>
+      <tr><td>3. 차입 약정 위반</td><td>2026-03-31 레버리지 약정(순차입금/EBITDA 3.0배 이하) 미충족</td>
+        <td><q class="src">The Company did not meet the leverage covenant (net debt to EBITDA of not more than 3.0 times) at the 31 March 2026 test date.</q></td>
+        <td class="loc">[H8] Note 15, p.30</td><td><span class="pill hi">상</span></td></tr>
+      <tr><td>3. 차입 약정 위반</td><td>waiver 조건: 한도 축소·가산금리 인상·최저 EBITDA £2.5m 약정. FY2026 EBITDA는 £1.1m</td>
+        <td><q class="src">(i) the facility limit was reduced from £15.0 million to £11.0 million; (ii) the margin increased from 2.25% to 3.75% over SONIA; (iii) until the facility is refinanced, the leverage covenant is replaced by a minimum EBITDA covenant of £2.5 million for the twelve months to 31 December 2026</q></td>
+        <td class="loc">[H8] Note 15, p.30</td><td><span class="pill hi">상</span></td></tr>
+      <tr><td>3. 차입 약정 위반</td><td>매출이 기본 시나리오보다 5%만 낮아도 2026-12-31 약정 미충족</td>
+        <td><q class="src">In a reasonably possible downside scenario, in which revenue is 5% below the base case, the Company would not meet the minimum EBITDA covenant at 31 December 2026 and would require a further waiver from the bank.</q></td>
+        <td class="loc">[H8] Note 2, p.21</td><td><span class="pill hi">상</span></td></tr>
+      <tr><td>4. 차입 만기</td><td>회전한도(RCF) 2027-03-31 만기, 갱신 조건 미합의 → 차입금이 유동부채로 재분류</td>
+        <td><q class="src">the Company's revolving credit facility, of which £8.4 million was drawn at 30 June 2026, expires on 31 March 2027, that terms for its renewal had not been agreed at the date of this report</q></td>
+        <td class="loc">[H5] p.14</td><td><span class="pill hi">상</span></td></tr>
+      <tr><td>4. 차입 만기</td><td>은행 담보가 전 자산에 설정 — 무담보 상거래채권자(수출기업)는 후순위</td>
+        <td><q class="src">is secured by a fixed and floating charge over all of the Company's assets.</q></td>
+        <td class="loc">[H8] Note 15, p.30</td><td><span class="pill mid">중</span></td></tr>
+      <tr><td>5. 매출 감소·영업손실</td><td>매출 7.0% 감소, 영업이익 → 영업손실 전환</td>
+        <td><q class="src">Revenue was £86.4 million (2025: £93.0 million), a decrease of 7.0%</q> / <q class="src">we reported an operating loss of £0.9 million (2025: operating profit of £3.5 million).</q></td>
+        <td class="loc">[H1] p.3</td><td><span class="pill mid">중</span></td></tr>
+      <tr><td>5. 매출 감소·영업손실</td><td>매출총이익률 하락(가격경쟁·달러 매입원가)</td>
+        <td><q class="src">Gross margin was 20.4% (2025: 23.0%), reflecting price competition and the higher cost of US dollar-denominated purchases.</q></td>
+        <td class="loc">[H1] p.3</td><td><span class="pill mid">중</span></td></tr>
+      <tr><td>6. 자본잠식</td><td><strong>명시되지 않음</strong> — 순자산 £21,110k로 양(+), 자본금 £2,000k 대비 잠식 없음. 다만 당기순손실로 자본 7.7% 감소</td>
+        <td><q class="src">Net assets | 21,110 | 22,880</q></td>
+        <td class="loc">[H7] p.19</td><td><span class="pill na">—</span></td></tr>
+      <tr><td>7. 결제조건 변경</td><td>아시아 공급사 결제기간 60일 → 90일 연장, L/C → O/A 전환 — <strong>수출기업 입장에서 가장 직접적인 신호</strong></td>
+        <td><q class="src">extending standard payment terms from 60 to 90 days from the bill of lading date and replacing documentary letters of credit with open account terms for suppliers representing approximately 35% of our purchases. Creditor days increased to 88 (2025: 62).</q></td>
+        <td class="loc">[H3] p.5</td><td><span class="pill hi">상</span></td></tr>
+      <tr><td>7. 결제조건 변경</td><td>공급사는 공급자금융(조기지급)을 전제로 결제기간 연장에 동의 → 한도 축소로 전제가 흔들림</td>
+        <td><q class="src">Certain suppliers agreed to extended payment terms on the basis that early payment would be available under the programme.</q></td>
+        <td class="loc">[H8] Note 16, p.31</td><td><span class="pill hi">상</span></td></tr>
+      <tr><td>7. 결제조건 변경</td><td>최대 고객이 90일 결제로 전환 → 회수 지연(매출채권회전일 59 → 79일)</td>
+        <td><q class="src">mainly reflecting the move of our largest customer to 90-day payment terms from January 2026</q></td>
+        <td class="loc">[H3] p.5</td><td><span class="pill mid">중</span></td></tr>
+      <tr><td>8. 구조조정</td><td><strong>명시되지 않음</strong> — 인원 감축·사업장 폐쇄·채무 재조정 언급 없음. 비용 조치는 추상적 표현뿐(관리비는 £11,870k → £12,310k로 오히려 증가)</td>
+        <td><q class="src">We have taken decisive action on costs and working capital</q></td>
+        <td class="loc">[H1] p.3</td><td><span class="pill na">—</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>체크리스트 밖 추가 신호</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>신호</th><th>원문 인용</th><th>위치</th><th>심각도</th></tr></thead>
+    <tbody>
+      <tr><td>고객 집중도 상승 (최대 고객 31%, 상위 3사 52%)</td>
+        <td><q class="src">Our largest customer accounted for 31% of revenue (2025: 24%) and our three largest customers for 52% (2025: 44%).</q></td>
+        <td class="loc">[H4] p.7</td><td><span class="pill mid">중</span></td></tr>
+      <tr><td>60일 초과 연체 매출채권 약 2.9배 증가</td>
+        <td><q class="src">Trade receivables more than 60 days past due were £2.6 million (2025: £0.9 million).</q></td>
+        <td class="loc">[H8] Note 13, p.28</td><td><span class="pill mid">중</span></td></tr>
+      <tr><td>영업현금흐름 대부분이 운전자본(공급사 결제 지연) 효과 — 이를 빼면 약 −£2.5m</td>
+        <td><q class="src">Net cash generated from operating activities was £1.9 million (2025: £4.6 million), of which working capital initiatives contributed £4.4 million.</q></td>
+        <td class="loc">[H3] p.5</td><td><span class="pill hi">상</span></td></tr>
+      <tr><td>공급사 결제조건 변화가 유동성 위험임을 회사 스스로 인정</td>
+        <td><q class="src">Changes to the payment terms or to the availability of credit offered by our suppliers could affect our liquidity.</q></td>
+        <td class="loc">[H4] p.7</td><td><span class="pill mid">중</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>3. 주요 비율</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>지표</th><th>계산식 (£'000)</th><th class="num">FY2026</th><th class="num">FY2025</th></tr></thead>
+    <tbody>
+      <tr><td>매출 증감률</td><td>(86,420 − 92,950) / 92,950</td><td class="num">−7.0%</td><td class="num">—</td></tr>
+      <tr><td>매출총이익률</td><td>17,630 / 86,420</td><td class="num">20.4%</td><td class="num">23.0%</td></tr>
+      <tr><td>유동비율</td><td>40,500 / 28,920</td><td class="num">1.40배</td><td class="num">2.37배</td></tr>
+      <tr><td>당좌비율</td><td>(40,500 − 19,450) / 28,920</td><td class="num">0.73배</td><td class="num">1.16배</td></tr>
+      <tr><td>현금비율</td><td>1,140 / 28,920</td><td class="num">0.04배</td><td class="num">0.17배</td></tr>
+      <tr><td>자기자본비율</td><td>21,110 / 55,180</td><td class="num">38.3%</td><td class="num">41.9%</td></tr>
+      <tr><td>부채비율</td><td>34,070 / 21,110</td><td class="num">161.4%</td><td class="num">138.9%</td></tr>
+      <tr><td>순차입금(리스 제외)</td><td>8,370 − 1,140</td><td class="num">7,230</td><td class="num">6,140</td></tr>
+      <tr><td>순차입금/EBITDA</td><td>7.23 / 1.1 (£m)</td><td class="num">6.6배 (약정 3.0배)</td><td class="num">1.1배</td></tr>
+      <tr><td>EBITDA/금융비용</td><td>1,100 / 1,240</td><td class="num">0.89배</td><td class="num">5.61배</td></tr>
+      <tr><td>매출채권회전일</td><td>18,700 / 86,420 × 365</td><td class="num">79일</td><td class="num">59일</td></tr>
+      <tr><td>매입채무회전일</td><td>16,580 / 68,790 × 365</td><td class="num">88일</td><td class="num">62일</td></tr>
+      <tr><td>최저 EBITDA 약정 부족분</td><td>2.5 − 1.1 (£m)</td><td class="num">£1.4m</td><td class="num">—</td></tr>
+      <tr><td>RCF 미사용 한도</td><td>11.0 − 8.4 (£m)</td><td class="num">£2.6m</td><td class="num">—</td></tr>
+      <tr><td>공급자금융 새 한도 초과분</td><td>7.6 − 3.0 (£m)</td><td class="num">£4.6m</td><td class="num">—</td></tr>
+      <tr><td>60일 초과 연체 비중</td><td>2.6 / (18.7 + 0.4) (£m, 총액 기준 근사)</td><td class="num">13.6%</td><td class="num">5.9%</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">계산 코드: <code>uv run python scripts/d1_halden_ratios.py</code>. EBITDA 관련 비율은 원문 KPI의 EBITDA(£m, 반올림값)를 사용. 연체 비중 분모(순액 + 손실충당금)는 반올림값 기반 근사치.</p>
+</section>
+
+<section>
+  <h2>4. 안심 요소 표</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>안심 요소</th><th>원문 인용</th><th>위치</th><th>한계</th></tr></thead>
+    <tbody>
+      <tr><td>모회사 £4.0m 현금 증자 완료</td>
+        <td><q class="src">On 5 September 2026, Altmoor Holdings Ltd, the Company's parent company, subscribed £4.0 million in cash for 4,000,000 new ordinary shares of £1 each. The proceeds were received on that date and will be used for working capital.</q></td>
+        <td class="loc">[H8] Note 24, p.34</td><td>증자를 반영한 기본 시나리오에서도 최저 여유자금은 £0.9m</td></tr>
+      <tr><td>은행이 3·6월 약정 위반을 면제(waiver)</td>
+        <td><q class="src">On 12 May 2026 the bank agreed to waive the covenant breach for the March and June 2026 test dates</q></td>
+        <td class="loc">[H3] p.5</td><td>한도 축소·금리 인상·더 까다로운 EBITDA 약정이 대가</td></tr>
+      <tr><td>감사의견은 적정(비변형)</td>
+        <td><q class="src">Our opinion is not modified in respect of this matter.</q></td>
+        <td class="loc">[H5] p.14</td><td>계속기업 불확실성 강조 문단이 함께 있음</td></tr>
+      <tr><td>순자산 양(+), 자본잠식 없음</td>
+        <td><q class="src">Net assets | 21,110 | 22,880</q></td>
+        <td class="loc">[H7] p.19</td><td>자산 중 재고·매출채권 비중이 크고 은행 담보로 잡혀 있음</td></tr>
+      <tr><td>자기 매출채권의 91%가 신용보험으로 보호, 손상차손 소액</td>
+        <td><q class="src">At 30 June 2026, 91% of gross trade receivables (2025: 89%) were covered by trade credit insurance with Arcbridge Credit Insurance Ltd.</q></td>
+        <td class="loc">[H8] Note 13, p.28</td><td>Halden의 회수를 보호할 뿐, <strong>수출기업의 Halden 앞 채권은 보호하지 않음</strong></td></tr>
+      <tr><td>영업현금흐름 양(+)</td>
+        <td><q class="src">Net cash generated from operating activities was £1.9 million (2025: £4.6 million)</q></td>
+        <td class="loc">[H3] p.5</td><td>운전자본 효과 £4.4m를 빼면 음(−)</td></tr>
+      <tr><td>이사회는 한도 갱신을 합리적으로 기대</td>
+        <td><q class="src">The directors nevertheless have a reasonable expectation that the facility will be renewed</q></td>
+        <td class="loc">[H8] Note 2, p.21</td><td>경영진 기대일 뿐 합의된 조건 없음</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>5. 60일 O/A 관점의 시점 점검 (참고)</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>일자</th><th>사건 (원문)</th><th>O/A 채권과의 관계</th></tr></thead>
+    <tbody>
+      <tr><td class="loc">2026-08-01</td><td>공급자금융 한도 £10.0m → £3.0m (Note 16)</td><td>공급사 조기지급 축소 → 공급사들의 결제기간 단축 요구 가능</td></tr>
+      <tr><td class="loc">2026-11</td><td>기본 시나리오 최저 여유자금 £0.9m (Note 2)</td><td>오늘(2026-11-30) 기준 이미 가장 빠듯한 구간</td></tr>
+      <tr><td class="loc">2026-12-31</td><td>최저 EBITDA £2.5m 약정 테스트 (Note 15)</td><td>지금 선적분의 만기(B/L 후 60일 ≈ 2027-01 말) 이전에 테스트 도래</td></tr>
+      <tr><td class="loc">2027-03-31</td><td>RCF 만기, 갱신 조건 미합의 (Note 15)</td><td>2027-01 말 이후 선적분은 만기가 RCF 만기 이후로 넘어감</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">감사보고서일(2026-09-24) 이후의 약정 충족 여부·갱신 협상 결과·추가 waiver 여부는 원문에 없으므로 <strong>확인 필요</strong>.</p>
+</section>
+
+<section>
+  <h2>6. 세 줄 요약</h2>
+  <ol class="summary">
+    <li>감사인이 <strong>계속기업 중요한 불확실성</strong>을 강조했고, 은행 차입은 <strong>약정 위반(waiver로 유예) + 2027-03-31 만기·갱신 미합의</strong>로 생존이 은행 결정에 달려 있다.</li>
+    <li>유동성은 <strong>£4.0m 증자 후에도 최저 여유 £0.9m(2026-11)</strong>로 빠듯하며, 공급사 결제를 60→90일로 늦추고 L/C를 O/A로 바꿔 버텨 왔는데 <strong>공급자금융 한도가 £10m→£3m로 줄어</strong> 그 버팀목이 약해졌다.</li>
+    <li>60일 O/A는 2026-12-31 약정 테스트와 2027-03-31 만기를 가로지르므로 <strong>무보험 O/A 연장은 위험이 크다</strong>. 수출보험 인수 가능 여부·한도 축소·L/C 또는 선수금 전환 같은 보완책 검토가 필요하며, 최종 결정은 사람이 한다.</li>
+  </ol>
+</section>
+
+</div>
+</body>
+</html>
